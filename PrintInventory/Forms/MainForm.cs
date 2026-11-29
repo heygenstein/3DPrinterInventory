@@ -89,6 +89,9 @@ public class MainForm : Form
         addSpoolButton.Click += AddSpoolButton_Click;
         NeonButton manageButton = new NeonButton("☰  Yönet", isPrimary: false);
         manageButton.Click += ManageButton_Click;
+        NeonButton prepareButton = new NeonButton("Baskı Hazırla", isPrimary: false);
+        prepareButton.Click += PrepareButton_Click;
+        headerBar.ButtonsPanel.Controls.Add(prepareButton);
         headerBar.ButtonsPanel.Controls.Add(addPrintButton);
         headerBar.ButtonsPanel.Controls.Add(addSpoolButton);
         headerBar.ButtonsPanel.Controls.Add(manageButton);
@@ -352,6 +355,12 @@ public class MainForm : Form
         {
             LoadData();
         }
+    }
+
+    private void PrepareButton_Click(object? sender, EventArgs e)
+    {
+        using var dialog = new PrintPrepareForm();
+        dialog.ShowDialog(this);
     }
 
     private void AddSpoolButton_Click(object? sender, EventArgs e)

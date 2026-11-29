@@ -42,6 +42,9 @@ To make a backup, close the app and copy the whole folder.
 One main window, no tabs:
 
 - **Top bar**: printer chip, **+ Baskı** (new print job), **+ Makara** (new spool), **☰ Yönet** (manage).
+- **Baskı Hazırla** (prepare a print): pick a spool (or only a material) and the purpose of the part,
+  see recommended slicer settings for the Ender-3 S1 (0.4 mm), and save them as a `.curaprofile`
+  file for Creality Slicer (Preferences → Profiles → Import). The values are general starting points.
 - **Summary tiles**: filament left, active spools, low stock, number of prints, success rate (ring).
 - **Makara rafı** (spool rack): one card per active spool. The ring is drawn in the filament's
   real color and shows how much is left; low-stock spools glow red.
