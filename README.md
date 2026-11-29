@@ -1,4 +1,4 @@
-# Baskı Envanteri (Print Inventory)
+# Print Inventory (Baskı Envanteri)
 
 A Windows desktop app to track 3D printer filament spools, 3D models and print jobs.
 It calculates how much filament is left on each spool and what each print cost.
