@@ -96,7 +96,7 @@ best side and shown as a picture → "Gönder" adds it to the inventory.
 Making a 3D model from photos uses **RealityScan** (Epic Games; free for individuals and companies
 under 1 million USD yearly revenue). The app runs it in the background without its window
 (`-headless`): add photos → align → largest group → normal-detail model → simplify to 300 000 triangles
-→ export OBJ → the app turns it into STL. Its log is in the scan's `workealityscan.log`.
+→ export OBJ → the app turns it into STL. Its log is in the scan's `work\realityscan.log`.
 Without RealityScan, "3D model oluştur" explains what to do, and a ready STL or OBJ (for example from
 another scanning app) can be uploaded with "STL / OBJ yükle"; everything after that step works.
 
