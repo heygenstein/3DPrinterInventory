@@ -17,13 +17,20 @@ public static class AppPaths
 
     public static string DatabaseFile => Path.Combine(DataFolder, "printinventory.db");
 
-    public static string ImagesFolder
+    public static string ImagesFolder => CreateSubfolder("Images");
+
+    // Model files (.stl) that came from the phone or were added with "Envantere ekle".
+    public static string ModelsFolder => CreateSubfolder("Models");
+
+    // Everything of the phone connection: scans, certificate, paired devices.
+    public static string PhoneFolder => CreateSubfolder("Phone");
+
+    public static string SettingsFile => Path.Combine(DataFolder, "settings.json");
+
+    private static string CreateSubfolder(string name)
     {
-        get
-        {
-            string folder = Path.Combine(DataFolder, "Images");
-            Directory.CreateDirectory(folder);
-            return folder;
-        }
+        string folder = Path.Combine(DataFolder, name);
+        Directory.CreateDirectory(folder); // Does nothing if the folder already exists.
+        return folder;
     }
 }

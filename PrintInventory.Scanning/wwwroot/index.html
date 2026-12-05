@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="MeshCep">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="theme-color" content="#0d0f14">
+  <title>MeshCep</title>
+  <link rel="manifest" href="/manifest.webmanifest">
+  <link rel="apple-touch-icon" href="/icons/icon-180.png">
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+  <header>
+    <button id="back" class="link" hidden>‹ Taramalar</button>
+    <h1>MeshCep</h1>
+  </header>
+
+  <p id="message" role="status" hidden></p>
+
+  <main>
+    <section id="pairView" hidden>
+      <h2>Eşleştirme</h2>
+      <p>Bilgisayarda Baskı Envanteri → <b>Telefon</b> bölümünde görünen 6 haneli kodu girin.</p>
+      <form id="pairForm">
+        <input id="code" inputmode="numeric" autocomplete="one-time-code" maxlength="6" pattern="[0-9]{6}"
+               placeholder="000000" required>
+        <button type="submit">Bağlan</button>
+      </form>
+    </section>
+
+    <section id="listView" hidden>
+      <form id="newScanForm">
+        <input id="scanName" maxlength="80" placeholder="Nesnenin adı">
+        <button type="submit">Yeni tarama</button>
+      </form>
+      <ul id="scanList"></ul>
+      <p id="emptyList" class="muted" hidden>Henüz tarama yok.</p>
+    </section>
+
+    <section id="scanView" hidden>
+      <h2 id="scanTitle"></h2>
+      <p id="scanState" class="chip"></p>
+
+      <!-- 1. Photos -->
+      <div id="photosStep" class="card">
+        <h3>1. Fotoğraflar</h3>
+        <p id="photoCount" class="count"></p>
+        <details>
+          <summary>İyi fotoğraf için ipuçları</summary>
+          <ul>
+            <li>40-80 fotoğraf; 3 farklı yükseklikten tur atın.</li>
+            <li>Nesneyi oynatmayın, etrafında siz dönün.</li>
+            <li>Desenli bir zemin (gazete gibi) kullanın.</li>
+            <li>Yumuşak, eşit ışık; flaş kullanmayın.</li>
+            <li>Parlak ve şeffaf nesneler iyi sonuç vermez.</li>
+          </ul>
+        </details>
+        <label class="button secondary">
+          Fotoğraf çek / seç
+          <input id="photos" type="file" accept="image/jpeg,image/png,image/heic,image/heif,.heic,.heif" multiple hidden>
+        </label>
+        <progress id="progress" hidden></progress>
+        <p id="uploadStatus" class="muted"></p>
+        <button id="process">3D model oluştur</button>
+        <p id="engineMessage" class="muted small" hidden></p>
+      </div>
+
+      <!-- Alternative: a ready STL -->
+      <div id="uploadModelStep" class="card">
+        <h3>Hazır STL</h3>
+        <p class="muted small">Başka bir tarama uygulamasında oluşturduğunuz STL dosyasını da kullanabilirsiniz.</p>
+        <label class="button secondary">
+          STL yükle
+          <input id="modelFile" type="file" accept=".stl,model/stl,application/sla,application/octet-stream" hidden>
+        </label>
+      </div>
+
+      <!-- Processing -->
+      <div id="processingStep" class="card" hidden>
+        <h3>Model oluşturuluyor…</h3>
+        <p class="muted">Bu işlem bilgisayarda birkaç dakikadan uzun sürebilir. Uygulamayı kapatabilirsiniz.</p>
+      </div>
+
+      <!-- 2. Model -->
+      <div id="modelStep" class="card" hidden>
+        <h3>2. Model</h3>
+        <img id="preview" alt="Modelin önizlemesi">
+        <p id="modelSize" class="count"></p>
+        <ul id="modelWarnings" class="warnings"></ul>
+        <form id="scaleForm">
+          <label for="longestSide">En uzun kenarın gerçek ölçüsü (mm)</label>
+          <input id="longestSide" type="number" inputmode="decimal" min="1" max="2000" step="0.1" placeholder="ör. 85">
+          <button type="submit" class="secondary">Ölçekle</button>
+        </form>
+        <a id="download" class="button secondary">STL indir</a>
+      </div>
+
+      <!-- 3. Send -->
+      <div id="sendStep" class="card" hidden>
+        <h3>3. Envantere gönder</h3>
+        <form id="sendForm">
+          <input id="modelName" maxlength="80" placeholder="Model adı">
+          <textarea id="modelNotes" maxlength="1000" rows="2" placeholder="Notlar (isteğe bağlı)"></textarea>
+          <div class="row">
+            <input id="grams" type="number" inputmode="decimal" min="0" step="0.1" placeholder="Gram (boş: tahmin)">
+            <input id="minutes" type="number" inputmode="numeric" min="0" step="1" placeholder="Süre dk (boş: tahmin)">
+          </div>
+          <button type="submit">Gönder</button>
+        </form>
+      </div>
+      <p id="sentInfo" class="card success" hidden></p>
+
+      <button id="delete" class="danger">Taramayı sil</button>
+    </section>
+  </main>
+
+  <script src="/app.js"></script>
+</body>
+</html>

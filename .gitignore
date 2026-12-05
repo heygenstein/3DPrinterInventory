@@ -480,3 +480,9 @@ $RECYCLE.BIN/
 
 # Vim temporary swap files
 *.swp
+
+# Python environment of tools/meshproc (made by the setup steps in README.md)
+tools/meshproc/.venv/
+
+# Certificates never belong in the repository
+*.pem

@@ -34,6 +34,8 @@ public class MainForm : Form
     private readonly RecentPrintsList recentPrintsList = new RecentPrintsList();
     private readonly MaterialDonut materialDonut = new MaterialDonut();
     private readonly SideDrawer drawer = new SideDrawer();
+    private readonly PhoneConnection phone = new PhoneConnection();
+    private readonly Toast toast = new Toast();
     private TableLayoutPanel root = null!; // the whole page; created in BuildLayout
     private bool isFirstLoad = true;      // the rings fill up only when the app starts
 
@@ -50,6 +52,44 @@ public class MainForm : Form
 
         BuildLayout();
         LoadData();
+        phone.ModelAdded += Phone_ModelAdded;
+    }
+
+    // The phone connection starts by itself if it was on when the app was closed.
+    protected override async void OnShown(EventArgs e)
+    {
+        base.OnShown(e);
+        if (!PhoneConnection.WasEnabled)
+        {
+            return;
+        }
+        try
+        {
+            await phone.StartAsync();
+        }
+        catch (InvalidOperationException ex)
+        {
+            DarkMessageBox.ShowError(this, ex.Message, "Telefon bağlantısı");
+        }
+    }
+
+    protected override void OnFormClosing(FormClosingEventArgs e)
+    {
+        base.OnFormClosing(e);
+        if (!e.Cancel)
+        {
+            // On a pool thread: the server's own awaits must not wait for this (blocked) UI thread.
+            Task.Run(async () => await phone.DisposeAsync()).Wait(TimeSpan.FromSeconds(6));
+        }
+    }
+
+    // Raised on a server thread when the phone sent a model.
+    private void Phone_ModelAdded(object? sender, ModelAddedEventArgs e)
+    {
+        if (IsHandleCreated && !IsDisposed)
+        {
+            BeginInvoke(() => toast.ShowMessage(this, $"📱  Telefondan yeni model geldi: {e.Name}   (☰ Yönet → Modeller)"));
+        }
     }
 
     // Esc closes an open drawer.
@@ -69,6 +109,7 @@ public class MainForm : Form
         if (disposing)
         {
             drawer.Dispose(); // it is not always inside Controls, so free it ourselves
+            toast.Dispose();
         }
         base.Dispose(disposing);
     }
@@ -91,6 +132,9 @@ public class MainForm : Form
         manageButton.Click += ManageButton_Click;
         NeonButton prepareButton = new NeonButton("Baskı Hazırla", isPrimary: false);
         prepareButton.Click += PrepareButton_Click;
+        NeonButton phoneButton = new NeonButton("Telefon", isPrimary: false);
+        phoneButton.Click += PhoneButton_Click;
+        headerBar.ButtonsPanel.Controls.Add(phoneButton);
         headerBar.ButtonsPanel.Controls.Add(prepareButton);
         headerBar.ButtonsPanel.Controls.Add(addPrintButton);
         headerBar.ButtonsPanel.Controls.Add(addSpoolButton);
@@ -379,6 +423,13 @@ public class MainForm : Form
         {
             LoadData();
         }
+    }
+
+    private void PhoneButton_Click(object? sender, EventArgs e)
+    {
+        var phonePanel = new PhonePanel(phone);
+        phonePanel.CloseRequested += DetailPanel_CloseRequested;
+        drawer.Open(this, root, phonePanel, 480);
     }
 
     private void ManageButton_Click(object? sender, EventArgs e)

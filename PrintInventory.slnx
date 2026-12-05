@@ -1,3 +1,6 @@
 <Solution>
   <Project Path="PrintInventory/PrintInventory.csproj" />
+  <Project Path="PrintInventory.Geometry/PrintInventory.Geometry.csproj" />
+  <Project Path="PrintInventory.Scanning/PrintInventory.Scanning.csproj" />
+  <Project Path="tests/PrintInventory.Tests/PrintInventory.Tests.csproj" />
 </Solution>

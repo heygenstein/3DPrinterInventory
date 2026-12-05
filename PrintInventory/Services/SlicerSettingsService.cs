@@ -8,7 +8,8 @@ public enum PrintPurpose
     Decorative,
     Strong,
     Detail,
-    Draft
+    Draft,
+    Flexible
 }
 
 // One slicer setting.
@@ -119,6 +120,7 @@ public class SlicerSettingsService
             case PrintPurpose.Strong: return new PurposeProfile(0.2, 4, 5, 35, "gyroid", 0.9);
             case PrintPurpose.Detail: return new PurposeProfile(0.12, 3, 6, 15, "grid", 0.8);
             case PrintPurpose.Draft: return new PurposeProfile(0.28, 2, 3, 10, "lines", 1.2);
+            case PrintPurpose.Flexible: return new PurposeProfile(0.2, 3, 4, 15, "gyroid", 1.0);
             default: return new PurposeProfile(0.2, 2, 4, 12, "grid", 1.0); // Decorative
         }
     }
