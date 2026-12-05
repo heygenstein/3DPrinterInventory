@@ -151,10 +151,9 @@ public class PhonePanel : Panel
             hints.Add("Sertifika yok: telefonda uygulama açılmaz. README → \"Telefon bağlantısı\" kurulumundaki " +
                       "tools\\setup-certs.ps1 adımını yapın, sonra bağlantıyı kapatıp açın.");
         }
-        if (server.EngineProblem != null)
+        if (server.EngineProblem is string engineProblem)
         {
-            hints.Add("Fotogrametri motoru kurulu değil: telefondan fotoğraf yüklenebilir ama 3D modele çevrilemez. " +
-                      "Şimdilik hazır STL yüklenebilir.");
+            hints.Add(engineProblem);
         }
         hintLabel.Text = string.Join("\n", hints);
 

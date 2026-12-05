@@ -1,7 +1,7 @@
 'use strict';
 
 // Network first: the newest files come from the PC; the cache only lets the app open when the PC is off.
-const CACHE = 'meshcep-v2';
+const CACHE = 'meshcep-v3';
 const SHELL = ['/', '/app.js', '/styles.css', '/manifest.webmanifest'];
 
 self.addEventListener('install', event => {

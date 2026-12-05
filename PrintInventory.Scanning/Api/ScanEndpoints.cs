@@ -82,7 +82,7 @@ public static class ScanEndpoints
             return error == null ? Results.Ok(store.Summarize(store.Find(id)!)) : Error(error);
         });
 
-        // A ready STL made elsewhere (another scanning app, or a download).
+        // A ready STL or OBJ made elsewhere (another scanning app, or a download).
         scans.MapPost("/{id}/model", async (string id, HttpRequest request, ScanStore store, ModelProcessor processor, CancellationToken cancel) =>
         {
             if (store.Find(id) is not { } scan)
@@ -94,15 +94,16 @@ public static class ScanEndpoints
                 return Error("Tarama işlenirken model yüklenemez.");
             }
             if (await ReadSingleFileAsync(request, ModelProcessor.MaxModelBytes, cancel) is not { } file
-                || !file.FileName.EndsWith(".stl", StringComparison.OrdinalIgnoreCase))
+                || Path.GetExtension(file.FileName).ToLowerInvariant() is not (".stl" or ".obj"))
             {
-                return Error("Tek bir .stl dosyası seçin (en fazla 100 MB).");
+                return Error("Tek bir .stl veya .obj dosyası seçin (en fazla 100 MB).");
             }
 
             try
             {
                 await using Stream content = file.OpenReadStream();
-                Scan updated = await processor.AcceptAsync(scan, content, cancel);
+                bool isObj = file.FileName.EndsWith(".obj", StringComparison.OrdinalIgnoreCase);
+                Scan updated = await processor.AcceptAsync(scan, content, cancel, isObj);
                 return Results.Ok(store.Summarize(updated));
             }
             catch (InvalidDataException error)

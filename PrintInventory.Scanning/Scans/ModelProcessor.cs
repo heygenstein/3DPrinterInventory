@@ -10,9 +10,10 @@ public class ModelProcessor(ScanStore store, IInventoryLink inventory)
     public const long MaxModelBytes = 100 * 1024 * 1024;
     public const double MinSideMm = 1, MaxSideMm = 2000;
 
-    // Stores an STL file (uploaded, or made by the engine) as the scan's raw model and finishes it.
-    // Throws InvalidDataException with a message for the user when the file is not a usable STL.
-    public async Task<Scan> AcceptAsync(Scan scan, Stream stl, CancellationToken cancel)
+    // Stores a model file (uploaded, or made by the engine) as the scan's raw model and finishes it.
+    // isObj: the file is a Wavefront .obj (many scanning apps export it); it is converted to STL.
+    // Throws InvalidDataException with a message for the user when the file is not usable.
+    public async Task<Scan> AcceptAsync(Scan scan, Stream model, CancellationToken cancel, bool isObj = false)
     {
         string raw = store.RawModelFile(scan.Id);
         string partial = raw + ".part";
@@ -20,10 +21,18 @@ public class ModelProcessor(ScanStore store, IInventoryLink inventory)
         {
             await using (var output = new FileStream(partial, FileMode.Create))
             {
-                await stl.CopyToAsync(output, cancel);
+                await model.CopyToAsync(output, cancel);
             }
-            await Task.Run(() => StlFile.Read(partial), cancel); // only to check it
-            File.Move(partial, raw, overwrite: true);
+            if (isObj)
+            {
+                Mesh converted = await Task.Run(() => ObjFile.Read(partial), cancel);
+                await Task.Run(() => StlFile.WriteBinary(raw, converted, "PrintInventory scan"), cancel);
+            }
+            else
+            {
+                await Task.Run(() => StlFile.Read(partial), cancel); // only to check it
+                File.Move(partial, raw, overwrite: true);
+            }
         }
         finally
         {

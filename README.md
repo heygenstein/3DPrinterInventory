@@ -93,13 +93,18 @@ Flow: new scan → photos (40-80, from several heights) → 3D model → enter t
 side (photos cannot tell the size) → the model is cleaned (loose crumbs removed), scaled, turned to its
 best side and shown as a picture → "Gönder" adds it to the inventory.
 
-**Making a 3D model from photos needs a photogrammetry program, and none is installed yet.**
-Until then, "3D model oluştur" explains this, and a ready STL (for example from another scanning app)
-can be uploaded with "STL yükle"; everything after that step works.
+Making a 3D model from photos uses **RealityScan** (Epic Games; free for individuals and companies
+under 1 million USD yearly revenue). The app runs it in the background without its window
+(`-headless`): add photos → align → largest group → normal-detail model → simplify to 300 000 triangles
+→ export OBJ → the app turns it into STL. Its log is in the scan's `workealityscan.log`.
+Without RealityScan, "3D model oluştur" explains what to do, and a ready STL or OBJ (for example from
+another scanning app) can be uploaded with "STL / OBJ yükle"; everything after that step works.
 
 ### One-time setup
 
-Requirements: Python 3.12 and [mkcert](https://github.com/FiloSottile/mkcert). In the repository folder:
+Requirements: Python 3.12, [mkcert](https://github.com/FiloSottile/mkcert) and
+[RealityScan](https://www.realityscan.com/download) (install it, open it once and sign in with an
+Epic account; the app finds it in `C:\Program Files\Epic Games\RealityScan*`). In the repository folder:
 
 1. Python environment (turns HEIC photos into JPEG):
    ```powershell
@@ -139,7 +144,8 @@ dotnet test
 ```
 
 The tests cover the geometry (STL files, volume, choosing the side, cleaning, estimates, the picture),
-the phone server's security, and a full phone flow against the real server over HTTPS.
+the phone server's security, OBJ files, the RealityScan command line, and a full phone flow
+against the real server over HTTPS.
 
 ## Project structure
 

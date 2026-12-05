@@ -72,6 +72,37 @@ public class ModelProcessorTests : IDisposable
     }
 
     [Fact]
+    public async Task An_obj_from_a_scanning_app_is_converted()
+    {
+        Scan scan = store.Create("Küp");
+        // A closed 10 mm cube: 8 vertices, 6 quads, outward winding.
+        const string obj = """
+            v 0 0 0
+            v 10 0 0
+            v 10 10 0
+            v 0 10 0
+            v 0 0 10
+            v 10 0 10
+            v 10 10 10
+            v 0 10 10
+            f 1 4 3 2
+            f 5 6 7 8
+            f 1 2 6 5
+            f 2 3 7 6
+            f 3 4 8 7
+            f 4 1 5 8
+            """;
+
+        Scan ready = await processor.AcceptAsync(scan, new MemoryStream(System.Text.Encoding.ASCII.GetBytes(obj)),
+            CancellationToken.None, isObj: true);
+
+        Assert.Equal(ScanState.Ready, ready.State);
+        Assert.Equal(12, ready.Model!.Triangles);
+        Assert.True(ready.Model.Watertight);
+        Assert.Equal(1000, StlFile.Read(store.ModelFile(scan.Id)).Volume(), 1);
+    }
+
+    [Fact]
     public async Task A_file_that_is_not_stl_is_refused_and_nothing_is_kept()
     {
         Scan scan = store.Create(null);

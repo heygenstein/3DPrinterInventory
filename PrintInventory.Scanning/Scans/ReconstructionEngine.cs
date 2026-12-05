@@ -21,7 +21,7 @@ public sealed class NoReconstructionEngine : IReconstructionEngine
 
     public string? UnavailableReason =>
         "Fotoğraftan 3D model üreten program (fotogrametri motoru) bu bilgisayarda henüz kurulu değil. " +
-        "Şimdilik başka bir uygulamada oluşturduğunuz STL dosyasını \"STL yükle\" ile ekleyebilirsiniz.";
+        "Şimdilik başka bir uygulamada oluşturduğunuz STL veya OBJ dosyasını \"STL / OBJ yükle\" ile ekleyebilirsiniz.";
 
     public Task<string> ReconstructAsync(string imagesFolder, string workFolder, CancellationToken cancel) =>
         throw new InvalidOperationException(UnavailableReason);

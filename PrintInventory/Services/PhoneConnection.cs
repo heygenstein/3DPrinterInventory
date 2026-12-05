@@ -2,6 +2,7 @@ using System.Text.Json;
 using PrintInventory.Data;
 using PrintInventory.Geometry;
 using PrintInventory.Scanning;
+using PrintInventory.Scanning.Scans;
 
 namespace PrintInventory.Services;
 
@@ -22,7 +23,7 @@ public sealed class PhoneConnection : IInventoryLink, IAsyncDisposable
 
     public PhoneConnection()
     {
-        Server = new ScanServer(new ServerOptions { DataFolder = AppPaths.PhoneFolder }, this);
+        Server = new ScanServer(new ServerOptions { DataFolder = AppPaths.PhoneFolder }, this, new RealityScanEngine());
     }
 
     public ScanServer Server { get; }

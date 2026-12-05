@@ -187,7 +187,7 @@ async function uploadPhotos(files) {
 }
 
 async function uploadModel(file) {
-  if (file.size > MAX_MODEL_BYTES) throw new Error('STL dosyası 100 MB\'tan büyük.');
+  if (file.size > MAX_MODEL_BYTES) throw new Error('Model dosyası 100 MB\'tan büyük.');
   setBusy(true);
   $('uploadStatus').textContent = 'Model yükleniyor ve hazırlanıyor…';
   try {
